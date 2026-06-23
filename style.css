@@ -1,0 +1,254 @@
+/* =========================================================================
+   ChemLab Nexus — 発表デッキ  「実験ノート」デザインシステム（本制作）
+   方眼紙＋手描き＋テープ写真＋付箋＋手書きグラフ。AIっぽさ(カード/ネオン/等幅)を排除。
+   ========================================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Yomogi&family=Klee+One:wght@400;600&family=Caveat:wght@500;700&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --paper:#efe7d1;--paper2:#f3ecd9;--ink:#27313a;--pen:#1f4e6b;--red:#bb463a;--ok:#2f7d4f;
+  --grid:rgba(50,90,130,.13);--hi:#f2dd6e;--muted:#5b6470;
+  --hand:"Yomogi",cursive;--body:"Klee One",serif;--cav:"Caveat",cursive;
+  --ease:cubic-bezier(.22,.61,.18,1);
+}
+html,body{height:100%}
+body{font-family:var(--body);color:var(--ink);background:#cfc6ab;overflow:hidden;-webkit-font-smoothing:antialiased}
+
+/* ---------- デッキ / スライド ---------- */
+#deck{position:fixed;inset:0;z-index:1}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(16px);
+  transition:opacity .5s var(--ease),transform .55s var(--ease)}
+.slide.current{opacity:1;visibility:visible;transform:none}
+.paper{position:absolute;inset:0;overflow:hidden;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:30px 30px}
+.paper::before{content:"";position:absolute;top:0;bottom:0;left:96px;width:2px;background:rgba(187,70,58,.5)}
+.paper::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 120px 20px rgba(120,100,60,.10);pointer-events:none}
+.pad{position:absolute;inset:0;padding:50px 80px 56px 130px}
+
+/* ---------- 文字 ---------- */
+.pen{color:var(--pen)} .red{color:var(--red)} .ok{color:var(--ok)} .muted{color:var(--muted)}
+.hand{font-family:var(--hand)} .cav{font-family:var(--cav)}
+.hl{background:linear-gradient(transparent 58%, rgba(242,221,110,.85) 0);padding:0 .05em}
+.wave{border-bottom:4px wavy var(--red);padding-bottom:3px}
+
+.hdr{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.hdr .t{font-family:var(--hand);font-size:27px}
+.hdr .d{font-family:var(--body);font-weight:600;font-size:18px;color:var(--pen)}
+.theme{font-family:var(--hand);font-size:46px;margin-top:24px;line-height:1.22}
+.sub{font-family:var(--body);font-weight:600;font-size:23px;color:var(--muted);margin-top:8px}
+
+/* 一言で刺す大書き */
+.big{font-family:var(--hand);font-size:86px;line-height:1.18;letter-spacing:.01em}
+.big.smaller{font-size:64px}
+.big .red{color:var(--red)} .big .pen{color:var(--pen)}
+
+/* ---------- 表紙 ---------- */
+#s-title .pad{display:flex;flex-direction:column;justify-content:center}
+.cover-label{font-family:var(--body);font-weight:600;letter-spacing:.06em;color:var(--muted);font-size:20px;
+  border:2px solid var(--ink);align-self:flex-start;padding:6px 16px;transform:rotate(-1.2deg)}
+.cover-title{font-family:var(--hand);font-size:108px;line-height:1.05;margin:26px 0 6px}
+.cover-sub{font-family:var(--body);font-weight:600;font-size:26px;color:var(--pen)}
+.cover-eq{font-family:var(--body);font-weight:600;font-size:20px;color:var(--muted);margin-top:30px}
+.cover-photo{position:absolute;right:90px;top:120px;width:360px;transform:rotate(2deg)}
+
+/* ---------- 箇条（手描き・チェック） ---------- */
+.list{margin-top:22px;display:grid;gap:18px}
+.list .it{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;font-size:24px;font-weight:600}
+.list .it .mk{font-family:var(--hand);color:var(--red);font-size:26px;line-height:1.1}
+.list .it small{display:block;font-weight:400;font-size:17px;color:var(--muted);margin-top:3px}
+.self-note{font-family:var(--body);font-weight:600;font-size:25px;color:var(--pen);margin-top:26px;line-height:1.55}
+.self-note .b{font-family:var(--body);font-weight:600;font-size:24px;color:var(--ink)}
+
+/* ---------- 2モード分岐（コンセプト） ---------- */
+.modes{display:flex;gap:26px;margin-top:24px}
+.mode{flex:1;border:2px solid var(--ink);border-radius:4px;padding:18px 20px;background:rgba(255,255,255,.28);transform:rotate(-.5deg)}
+.mode:nth-child(2){transform:rotate(.6deg)}
+.mode .mn{font-family:var(--hand);font-size:26px}
+.mode .md{font-family:var(--body);font-size:17px;color:var(--muted);margin-top:6px;line-height:1.5}
+.goal{margin-top:24px;display:inline-block;background:var(--hi);padding:14px 20px;transform:rotate(-1.5deg);
+  font-family:var(--hand);font-size:22px;color:#5a4a14;box-shadow:0 8px 18px rgba(60,50,20,.2)}
+.goal b{color:#7a3b12}
+/* モードの実画面（プリント写真風） */
+.modecard{flex:1;background:#fff;padding:9px 9px 0;box-shadow:0 12px 26px rgba(40,40,30,.26);transform:rotate(-.7deg)}
+.modecard:nth-child(2){transform:rotate(.7deg)}
+.modecard img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.modecard figcaption{font-family:var(--body);font-weight:600;font-size:16px;color:#333;padding:9px 6px 13px;text-align:center;line-height:1.4}
+.modecard figcaption b{display:block;font-family:var(--hand);font-size:21px;color:var(--pen);margin-bottom:3px}
+/* 操作アニメ（プリント写真風スクリーン） */
+.shot{position:absolute;background:#fff;padding:9px 9px 0;box-shadow:0 14px 30px rgba(40,40,30,.28)}
+.shot img{display:block;width:100%;object-fit:cover}
+.shot .pc{font-family:var(--cav);font-size:21px;color:#333;text-align:center;padding:7px 0 11px}
+.shot::before,.shot::after{content:"";position:absolute;width:96px;height:24px;background:rgba(214,198,150,.62);border:1px solid rgba(160,140,90,.4);top:-11px}
+.shot::before{left:30px;transform:rotate(-6deg)} .shot::after{right:30px;transform:rotate(6deg)}
+/* モード比較（実画面＋ズーム吹き出しで違いを明示） */
+.modecompare{display:flex;gap:36px;margin-top:16px}
+.modecol{flex:1;display:flex;flex-direction:column}
+.modecol .mlabel{font-family:var(--hand);font-size:24px;color:var(--pen);margin-bottom:8px}
+.modecol .mlabel .num{color:var(--red)}
+.shotbox{position:relative;background:#fff;padding:8px;box-shadow:0 10px 22px rgba(40,40,30,.24)}
+.shotbox img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.ring-hl{position:absolute;border:3px solid var(--red);border-radius:10px;box-shadow:0 0 0 4px rgba(187,70,58,.22)}
+.callout{margin-top:16px;border:2px solid var(--ink);border-radius:8px;background:rgba(255,250,235,.65);padding:13px 16px;position:relative}
+.callout::before{content:"";position:absolute;top:-11px;left:34px;border:9px solid transparent;border-bottom-color:var(--ink)}
+.callout .ct{font-family:var(--hand);font-size:19px;color:var(--red);margin-bottom:5px}
+.callout .cb{font-family:var(--body);font-weight:600;font-size:18px;line-height:1.55}
+.callout .cb .k{color:var(--pen)}
+.callout .diff{font-family:var(--hand);font-size:19px;color:var(--ink);margin-top:8px;border-top:1px dashed rgba(39,49,58,.3);padding-top:7px}
+/* スライド4：実ズーム＋引き出し線（重なり無し） */
+.zoomrow{position:relative;height:190px;margin-top:10px}
+.zsrc{position:absolute;left:0;top:16px;width:280px;background:#fff;padding:6px;box-shadow:0 8px 18px rgba(40,40,30,.22)}
+.zsrc img{display:block;width:100%}
+.zmark{position:absolute;border:3px solid var(--red);border-radius:5px;box-shadow:0 0 0 3px rgba(187,70,58,.18)}
+.zlead{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.zbox{position:absolute;left:356px;top:2px;width:312px;background:#fff;padding:8px;box-shadow:0 10px 24px rgba(40,40,30,.3);border:2px solid var(--red)}
+.zbox img{display:block;width:100%}
+.zbox .zcap{font-family:var(--hand);font-size:15px;color:var(--red);text-align:center;padding-top:4px}
+.ztext{position:absolute;left:712px;top:14px;width:340px}
+.ztext .zttl{font-family:var(--hand);font-size:25px;color:var(--pen)}
+.ztext .zttl .num{color:var(--red)}
+.ztext .zdesc{font-family:var(--body);font-weight:600;font-size:18px;line-height:1.55;margin-top:8px}
+.ztext .zdiff{font-family:var(--hand);font-size:22px;color:var(--ink);margin-top:10px;border-top:1px dashed rgba(39,49,58,.35);padding-top:8px}
+/* スライド10：進捗バー */
+.prog{position:relative;height:14px;background:#d7d2c2;border:2px solid var(--ink);border-radius:8px;margin:14px 0 6px;overflow:hidden}
+.prog .fill{position:absolute;left:0;top:0;bottom:0;background:repeating-linear-gradient(45deg,var(--ok),var(--ok) 10px,#3f8f5e 10px,#3f8f5e 20px)}
+.proglabel{font-family:var(--hand);font-size:20px;color:var(--ok)}
+
+/* ---------- 操作キー（手描きキーキャップ） ---------- */
+.keys{display:flex;flex-wrap:wrap;gap:18px 26px;margin-top:24px}
+.key{display:flex;align-items:center;gap:14px;font-family:var(--body);font-weight:600;font-size:24px}
+.cap{font-family:var(--hand);font-size:27px;border:2px solid var(--ink);border-radius:8px;padding:9px 18px;min-width:56px;
+  text-align:center;background:rgba(255,255,255,.42);box-shadow:2px 3px 0 rgba(39,49,58,.5)}
+.cap.wide{padding:6px 18px}
+
+/* ---------- 数式・注釈 ---------- */
+.eq{font-family:var(--body);font-weight:600;font-size:30px;color:var(--pen);margin-top:14px}
+.eq .a{color:var(--red)}
+.anno{font-family:var(--body);font-weight:600;font-size:23px;margin-top:10px;color:var(--ink);line-height:1.55}
+.anno .arw{color:var(--red)}
+
+/* ---------- 手描き温度グラフ ---------- */
+.plot{position:relative;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.plot .yl{position:absolute;left:-34px;top:-6px;font-family:var(--cav);font-size:22px}
+.plot .xl{position:absolute;right:6px;bottom:-30px;font-family:var(--cav);font-size:22px}
+.plot .tagpt{position:absolute;font-family:var(--hand);font-size:18px;color:var(--red)}
+
+/* ---------- 反応エンジンの流れ（手描きステップ） ---------- */
+.flow{display:flex;align-items:flex-start;gap:8px;margin-top:22px;flex-wrap:wrap}
+.step{flex:1;min-width:150px;text-align:center}
+.step .n{font-family:var(--hand);font-size:30px;color:var(--pen);border:2px solid var(--pen);border-radius:50%;
+  width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:8px}
+.step .s{font-family:var(--body);font-weight:700;font-size:20px;line-height:1.4}
+.step .s small{display:block;font-weight:500;color:var(--muted);font-size:15px;margin-top:3px}
+.arrow{align-self:center;font-family:var(--hand);font-size:30px;color:var(--red);padding-top:8px}
+
+/* ---------- 技術スタック（手描きラベル列） ---------- */
+.stack{display:flex;flex-wrap:wrap;gap:14px 22px;margin-top:14px}
+.tech{font-family:var(--body);font-weight:700;font-size:25px;border-bottom:3px solid var(--pen);padding-bottom:4px;color:var(--ink)}
+.tech small{display:block;font-weight:600;font-size:15px;color:var(--pen);border:0;margin-top:3px}
+
+/* ---------- ペルソナ ---------- */
+.persona{display:grid;grid-template-columns:200px 1fr;gap:30px;margin-top:24px;align-items:start}
+.sketch{border:2px solid var(--ink);border-radius:8px;padding:14px;background:rgba(255,255,255,.3);text-align:center;transform:rotate(-1.5deg)}
+.sketch .cap2{font-family:var(--cav);font-size:22px;margin-top:6px}
+.bubble{position:relative;background:rgba(255,255,255,.5);border:2px solid var(--ink);border-radius:14px;padding:18px 22px;
+  font-family:var(--body);font-weight:600;font-size:22px;line-height:1.55}
+.bubble::after{content:"";position:absolute;left:-14px;top:36px;border:8px solid transparent;border-right-color:var(--ink)}
+.needs{display:flex;gap:14px;margin-top:16px;flex-wrap:wrap}
+.tag{font-family:var(--hand);font-size:18px;background:var(--hi);padding:8px 14px;transform:rotate(-1deg);color:#5a4a14}
+.also{font-family:var(--body);font-weight:600;font-size:18px;color:var(--muted);margin-top:16px}
+.atitle{font-family:var(--hand);font-size:25px;color:var(--ok);margin-top:6px}
+
+/* ---------- 価値 ---------- */
+.value{margin-top:24px;display:grid;gap:20px}
+.value .v{display:grid;grid-template-columns:auto 1fr;gap:18px;font-size:27px;font-weight:600}
+.value .v .p{font-family:var(--hand);color:var(--ok);font-size:30px}
+
+/* ---------- ロードマップ手描き ---------- */
+.road{position:relative;margin-top:54px;height:200px}
+.road .ln{position:absolute;left:0;right:30px;top:24px;height:3px;background:var(--ink)}
+.road .ms{position:absolute;top:0;width:24%}
+.road .ms .dot{width:18px;height:18px;border:3px solid var(--ink);border-radius:50%;background:var(--paper);margin-top:15px}
+.road .ms.done .dot{background:var(--ok);border-color:var(--ok)}
+.road .ms .ck{font-family:var(--hand);color:var(--ok);font-size:26px;position:absolute;left:-2px;top:-12px}
+.road .ms .now{position:absolute;left:-6px;top:-22px;font-family:var(--hand);color:var(--red);font-size:22px}
+.road .ms .dt{font-family:var(--body);font-weight:600;font-size:19px;color:var(--pen);margin-top:6px}
+.road .ms .lab{font-family:var(--hand);font-size:27px;margin-top:4px}
+.road .ms .ds{font-family:var(--body);font-size:18px;color:#39434d;margin-top:6px;max-width:21ch;line-height:1.55}
+
+/* ---------- 比較表（手罫線＋蛍光ペン） ---------- */
+.nb{width:100%;border-collapse:collapse;margin-top:22px;font-family:var(--body)}
+.nb th,.nb td{border:2px solid var(--ink);padding:13px 14px;font-size:20px;text-align:center;color:var(--ink)}
+.nb td:first-child,.nb th:first-child{text-align:left;font-size:19px;font-weight:600}
+.nb thead th{font-family:var(--hand);font-size:21px}
+.nb .me{position:relative;background:rgba(242,221,110,.45)}
+.nb thead .me{background:rgba(242,221,110,.62)}
+.nb .mk{font-family:var(--hand);font-size:24px}
+.nb .o{color:var(--ok)} .nb .x{color:var(--red)}
+
+/* ---------- テープ写真 / 付箋 ---------- */
+.photo{position:absolute;background:#fff;padding:10px 10px 30px;box-shadow:0 14px 30px rgba(40,40,30,.28)}
+.photo img{display:block;width:100%;object-fit:cover;filter:saturate(1.05)}
+.photo .pc{font-family:var(--cav);font-size:21px;color:#333;text-align:center;margin-top:6px}
+.photo::before,.photo::after{content:"";position:absolute;width:92px;height:24px;background:rgba(214,198,150,.62);
+  border:1px solid rgba(160,140,90,.4);top:-11px}
+.photo::before{left:26px;transform:rotate(-7deg)} .photo::after{right:26px;transform:rotate(6deg)}
+.sticky{position:absolute;background:var(--hi);box-shadow:0 10px 22px rgba(60,50,20,.22);padding:16px 18px;
+  font-family:var(--hand);font-size:20px;color:#5a4a14;line-height:1.4}
+.sticky b{font-size:36px;display:block;color:#7a3b12;line-height:1}
+
+.sig{position:absolute;left:130px;bottom:42px;font-family:var(--body);font-weight:600;font-size:22px;color:var(--pen)}
+.sig .nm{border-bottom:2px solid var(--pen);padding-bottom:2px}
+
+/* ---------- デモ実演映像スロット ---------- */
+.video-wrap{position:relative;margin:18px auto 0;width:880px;max-width:74vw;aspect-ratio:16/9;background:#000;
+  padding:12px;background:#fff;box-shadow:0 18px 40px rgba(40,40,30,.3);transform:rotate(-.6deg)}
+.video-wrap::before,.video-wrap::after{content:"";position:absolute;width:120px;height:28px;background:rgba(214,198,150,.6);
+  border:1px solid rgba(160,140,90,.4);top:-14px;z-index:4}
+.video-wrap::before{left:60px;transform:rotate(-5deg)} .video-wrap::after{right:60px;transform:rotate(5deg)}
+.screen{position:relative;width:100%;height:100%;overflow:hidden;background:#000}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;z-index:3;cursor:pointer}
+.play .ring{width:88px;height:88px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;background:rgba(0,0,0,.3)}
+.play .ring::after{content:"";margin-left:6px;border-left:22px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.play .lbl{font-family:var(--hand);font-size:22px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.demobar{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--red);z-index:4}
+
+/* ---------- フラグメント ---------- */
+.frag{opacity:0;transform:translateY(12px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.frag.show{opacity:1;transform:none}
+
+/* ---------- クローム ---------- */
+#chrome{position:fixed;inset:0;z-index:5;pointer-events:none;font-family:var(--body)}
+#pageno{position:absolute;right:40px;bottom:30px;font-family:var(--hand);font-size:22px;color:var(--muted)}
+#pageno b{color:var(--ink)}
+#progress{position:absolute;left:0;bottom:0;height:4px;background:var(--red);opacity:.7;width:0;transition:width .4s var(--ease)}
+
+/* ---------- スピーカーノート ---------- */
+#notes{position:fixed;left:0;right:0;bottom:0;z-index:8;background:rgba(31,40,49,.97);color:#f3ecd9;
+  border-top:3px solid var(--hi);padding:18px 40px 22px;transform:translateY(102%);transition:transform .4s var(--ease);max-height:42vh;overflow:auto}
+#notes.show{transform:none}
+#notes .nhead{font-family:var(--hand);font-size:16px;color:var(--hi);margin-bottom:8px}
+#notes .nbody{font-family:var(--body);font-size:19px;line-height:1.8;max-width:80ch}
+#notes .nbody .cue{color:var(--hi);font-family:var(--hand)}
+
+/* ---------- ヘルプ ---------- */
+#help{position:fixed;inset:0;z-index:9;display:none;align-items:center;justify-content:center;background:rgba(31,40,49,.7)}
+#help.show{display:flex}
+#help .card{background:var(--paper2);border:2px solid var(--ink);padding:30px 38px;max-width:480px}
+#help h3{font-family:var(--hand);font-size:24px;margin-bottom:16px}
+#help dl{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;font-size:16px}
+#help dt{font-family:var(--hand);color:var(--pen)}
+#help dd{color:var(--muted)}
+
+/* ---------- 印刷（PDF） ---------- */
+@media print{
+  @page{size:1280px 720px;margin:0}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  body{overflow:visible;background:#fff}
+  #chrome,#notes,#help{display:none!important}
+  .slide{position:relative;opacity:1!important;visibility:visible!important;transform:none!important;
+    width:1280px;height:720px;page-break-after:always;break-after:page}
+  .frag{opacity:1!important;transform:none!important}
+}

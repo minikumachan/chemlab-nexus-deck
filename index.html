@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ChemLab Nexus — 発表デッキ（実験ノート版）</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="deck">
+
+  <!-- 1. 表紙 -->
+  <section class="slide" id="s-title">
+    <div class="paper"></div>
+    <div class="pad">
+      <div class="cover-label">実験ノート　No.001 ・ 2026.06</div>
+      <div class="cover-title">失敗できる<br>化学室</div>
+      <div class="cover-sub">ChemLab&nbsp;Nexus — 一人称で動かす化学実験シミュレーター</div>
+      <div class="cover-eq">CuSO₄ ＋ 2NaOH → Cu(OH)₂↓ ＝ 青い沈殿</div>
+    </div>
+    <div class="cover-photo photo"><img src="images/hero-blue.png" style="height:230px"><div class="pc">▲ 反応のようす（実機）</div></div>
+  </section>
+
+  <!-- 2. 問い（一言で刺す） -->
+  <section class="slide" id="s-hook">
+    <div class="paper"></div>
+    <div class="pad" style="display:flex;flex-direction:column;justify-content:center">
+      <div class="big" style="font-size:98px">学校の化学実験は、<br><span class="red wave">危険</span>で・<span class="red wave">高価</span>で・<span class="red wave">一度きり</span>。</div>
+      <div class="sub frag" style="margin-top:38px;font-size:32px">「気になったから、もう一回」が、なかなかできない。</div>
+    </div>
+  </section>
+
+  <!-- 3. 課題（自分の体験ストーリー） -->
+  <section class="slide" id="s-why">
+    <div class="paper"></div>
+    <div class="pad">
+      <div class="hdr"><div class="t">課題ノート　〈なぜ作ろうと思ったか〉</div><div class="d">2026.06</div></div>
+      <div class="theme" style="margin-top:14px;font-size:50px">きっかけは、<span class="wave">自分の悔しさ</span>。</div>
+      <div style="font-family:var(--body);font-weight:600;font-size:27px;line-height:1.65;margin-top:16px">
+        楽しみにしていた実験が、<span class="pen">先生の都合</span>や、誰かの<span class="pen">ちょっとした不注意</span>で中止に…。<br>
+        「危ないから」と、そもそも試せないことも多い。
+      </div>
+      <div class="big smaller red frag" style="margin-top:16px;font-size:54px">誰も危なくない実験を、何度でもやりたい！</div>
+      <div class="list frag" style="margin-top:20px;gap:14px">
+        <div class="it" style="font-size:25px"><span class="mk">①</span><span>薬品・器具にお金がかかる（失敗するほど高くつく）</span></div>
+        <div class="it" style="font-size:25px"><span class="mk">②</span><span>危険な反応は授業で扱えない（安全が最優先）</span></div>
+        <div class="it" style="font-size:25px"><span class="mk">③</span><span>実験できるのは年に数回・数十分だけ</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. コンセプト＋ゴール（短く具体） -->
+  <section class="slide" id="s-idea">
+    <div class="paper"></div>
+    <div class="pad">
+      <div class="hdr"><div class="t">コンセプト　〈2つの遊び方〉</div><div class="d">2026.06</div></div>
+      <div class="theme" style="margin-top:8px">失敗できる化学室には、<span class="wave">2つの遊び方</span>。</div>
+      <div class="zoomrow frag">
+        <div class="zsrc"><img src="images/mode-research.png" alt="研究課題モード">
+          <span class="zmark" style="left:7px;top:7px;width:98px;height:44px"></span></div>
+        <svg class="zlead"><line x1="105" y1="45" x2="358" y2="80" stroke="#bb463a" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="105" cy="45" r="5" fill="#bb463a"/></svg>
+        <div class="zbox"><img src="images/zoom-research.png" alt="課題HUD拡大"><div class="zcap">↑ 課題HUD（拡大）</div></div>
+        <div class="ztext"><div class="zttl"><span class="num">①</span> 研究課題モード</div>
+          <div class="zdesc">お題「酸と塩基を中和して塩を作れ」を提示。条件を満たすと <b>クリア → 次の課題へ</b>。</div>
+          <div class="zdiff">＝ 目標に沿って学ぶ</div></div>
+      </div>
+      <div class="zoomrow frag" style="margin-top:24px">
+        <div class="zsrc"><img src="images/mode-free.png" alt="自由研究モード">
+          <span class="zmark" style="left:167px;top:70px;width:104px;height:58px"></span></div>
+        <svg class="zlead"><line x1="167" y1="116" x2="358" y2="98" stroke="#bb463a" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="167" cy="116" r="5" fill="#bb463a"/></svg>
+        <div class="zbox"><img src="images/zoom-free.png" alt="発見ジャーナル拡大"><div class="zcap">↑ 発見ジャーナル（拡大）</div></div>
+        <div class="ztext"><div class="zttl"><span class="num">②</span> 自由研究モード</div>
+          <div class="zdesc">試した反応を自動で記録：<b>いま6種を発見</b>。薬品を自由に組み合わせる。</div>
+          <div class="zdiff">＝ 自由に試して発見する</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 体験（操作・具体） -->
+  <section class="slide" id="s-feel">
+    <div class="paper"></div>
+    <div class="pad">
+      <div class="hdr"><div class="t">体験　〈操作〉</div><div class="d">2026.06</div></div>
+      <div class="theme" style="margin-top:14px">やることは、<span class="wave">現実の実験と同じ</span>。</div>
+      <div style="max-width:620px">
+        <div class="keys">
+          <div class="key"><span class="cap wide">W A S D</span>歩く</div>
+          <div class="key"><span class="cap wide">マウス</span>見回す</div>
+          <div class="key"><span class="cap">E</span>掴む</div>
+          <div class="key"><span class="cap">R</span>注ぐ</div>
+        </div>
+        <div class="anno" style="margin-top:24px"><span class="arw">↳</span> 直感的だから、すぐ"実験している"感覚に。</div>
+        <ul class="list" style="margin-top:26px">
+          <li class="it"><span class="mk">①</span><span>歩いて、器具や薬品を探す</span></li>
+          <li class="it"><span class="mk">②</span><span>掴んで、作業台へ運ぶ</span></li>
+          <li class="it"><span class="mk">③</span><span>注いで混ぜる → 反応を観察</span></li>
+        </ul>
+      </div>
+      <div class="shot" style="right:60px;top:152px;width:424px;transform:rotate(-1.4deg)">
+        <img id="controlsImg" src="images/controls/g000.jpg" style="height:238px" alt="操作の様子（歩く・見回す・反応）">
+        <div class="pc">▲ 歩く・見回す・注ぐ（実機・動作）</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. デモ（実演映像） -->
+  <section class="slide" id="s-demo">
+    <div class="paper"></div>
+    <div class="pad" style="display:flex;flex-direction:column;justify-content:center;align-items:center">
+      <div class="theme" style="text-align:center">実演 — <span class="pen">硫酸銅 ＋ 水酸化ナトリウム</span></div>
+      <div class="video-wrap" id="demoWrap">
+        <div class="screen">
+          <img id="demoImg" src="images/demo/f000.jpg" alt="デモ映像（硫酸銅＋水酸化ナトリウム）" draggable="false">
+          <div class="play" id="demoPlay"><div class="ring"></div><div class="lbl">実演映像を再生</div></div>
+          <div class="demobar" id="demoBar"></div>
+        </div>
+      </div>
+      <div class="anno" style="text-align:center;margin-top:16px">透明な液に注ぐと…<span class="pen">青い沈殿 Cu(OH)₂↓</span> が立ちのぼり、温度も上がる。</div>
+    </div>
+  </section>
+
+  <!-- 7. 本物のデータ（具体・数値） -->
+  <section class="slide" id="s-data">
+    <div class="paper"></div>
+    <div class="pad">
+      <div class="hdr"><div class="t">実験記録　No.002 〈計測〉</div><div class="d">2026.06</div></div>
+      <div class="theme" style="margin-top:14px">"それっぽい"ではなく、<span class="wave">データで動く</span>。</div>
+      <div style="max-width:640px">
+        <div class="eq">CuSO₄ ＋ 2NaOH <span class="a">→</span> Cu(OH)₂↓ ＋ Na₂SO₄</div>
+        <div class="anno"><span class="arw">↳</span> 物質は <span class="pen">PubChem</span>（CID・分子量）。量はモル比、熱は ΔH で計算。</div>
+        <div class="plot" style="width:540px;height:222px;margin:28px 0 0 52px">
+          <div class="yl" style="font-size:24px">℃</div>
+          <svg width="540" height="222" style="position:absolute;left:0;top:0;overflow:visible" aria-hidden="true">
+            <line x1="0" y1="40" x2="540" y2="40" stroke="rgba(50,90,130,.20)" stroke-width="1"/>
+            <line x1="0" y1="118" x2="540" y2="118" stroke="rgba(50,90,130,.20)" stroke-width="1"/>
+            <polyline points="8,194 140,186 270,166 400,96 520,40" fill="none" stroke="#1f4e6b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="8" cy="194" r="6" fill="#1f4e6b"/>
+            <circle cx="520" cy="40" r="10" fill="none" stroke="#bb463a" stroke-width="4"/>
+          </svg>
+          <div class="tagpt" style="left:-44px;top:184px;color:#1f4e6b;font-size:20px">25.0</div>
+          <div class="tagpt" style="left:-44px;top:30px;color:#1f4e6b;font-size:20px">27.3</div>
+          <div class="tagpt" style="left:454px;top:0;font-size:24px">+2.3℃!</div>
+          <div class="xl" style="font-size:24px">注ぐ →</div>
+        </div>
+      </div>
+      <div class="photo" style="right:54px;top:166px;width:392px;transform:rotate(-2deg)"><img id="dataImg" src="images/demo/f045.jpg" style="height:220px" alt="反応の変化（動画）"><div class="pc">▲ 透明 → 青い沈殿（動画）</div></div>
+      <div class="sticky" style="right:116px;top:404px;width:206px;transform:rotate(3deg)">温度変化<b>+2.3℃</b>発熱を確認！</div>
+      <div class="sig">25.0℃ → 27.3℃（発熱を実測）— <span class="nm">ChemLab&nbsp;Nexus</span></div>
+    </div>
+  </section>
+
+  <!-- 8. 中身の仕組み（技術・ロジック・具体厚め） -->
+  <section class="slide" id="s-tech">
+    <div class="paper"></div>
+    <div class="pad">
+      <div class="hdr"><div class="t">仕組みノート　〈技術とロジック〉</div><div class="d">2026.06</div></div>
+      <div class="theme" style="margin-top:14px">中身は、<span class="wave">どう動いているか</span>。</div>
+      <div class="stack">
+        <div class="tech">画面とゲームを動かす<small>Unity 6.3 ＋ URP</small></div>
+        <div class="tech">一人称で操作する<small>新 Input System</small></div>
+        <div class="tech">実験器具をつくる<small>Blender（手続き的）</small></div>
+        <div class="tech">本物の物質データ<small>PubChem</small></div>
+      </div>
+      <div class="anno" style="margin-top:18px">反応エンジンの流れ <span class="muted" style="font-weight:400">（物質・反応は ScriptableObject で定義＝データ駆動）</span></div>
+      <div class="flow">
+        <div class="step"><div class="n">1</div><div class="s">反応条件を判定<small>組合せ・量</small></div></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">2</div><div class="s">進行度を計算<small>化学量論・モル比</small></div></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">3</div><div class="s">生成物を生成<small>質量保存</small></div></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">4</div><div class="s">温度を更新<small>反応熱 ΔH</small></div></div>
+      </div>
+      <div class="anno" style="margin-top:18px"><span class="arw">↳</span> 描画は <span class="pen">自作シェーダ</span>（ガラスの屈折／液体／丸い粒子）。学校PCで動く軽量設計。</div>
+    </div>
+  </section>
+
+  <!-- 9. ターゲット／ペルソナ -->
+  <section class="slide" id="s-persona">
+    <div class="paper"></div>
+    <div class="pad">
+      <div class="hdr"><div class="t">ターゲット　〈誰のために〉</div><div class="d">2026.06</div></div>
+      <div class="theme" style="margin-top:14px">届けたいのは、<span class="wave">試したいのに試せない人</span>。</div>
+      <div class="persona">
+        <div class="sketch">
+          <svg width="120" height="112" viewBox="0 0 120 112" fill="none" stroke="#27313a" stroke-width="3" stroke-linecap="round">
+            <circle cx="60" cy="40" r="22"/><path d="M20 104 C20 74 100 74 100 104"/>
+          </svg>
+          <div class="cap2">化学好きの高校2年</div>
+        </div>
+        <div>
+          <div class="bubble">「実験は年に数回。薬品も時間も限られて、気になった反応を試せずモヤモヤ…。家でも、安全に何度でも試したい！」</div>
+          <div class="needs"><span class="tag">何度でも試す</span><span class="tag">安全</span><span class="tag">本物の反応</span></div>
+          <div class="also">ほかに ▸ 教員（危険な反応の事前提示・事前検証）／独学で化学を学ぶ人</div>
+        </div>
+      </div>
+      <div class="answer frag" style="margin-top:26px">
+        <div class="atitle">↓ だから ChemLab Nexus が応える</div>
+        <ul class="value" style="margin-top:12px">
+          <li class="v"><span class="p">→</span><span><b>何度でも試したい</b>　…　無料・無制限で、好きなだけ</span></li>
+          <li class="v"><span class="p">→</span><span><b>安全に</b>　…　完全に仮想だから事故ゼロ</span></li>
+          <li class="v"><span class="p">→</span><span><b>本物の反応で</b>　…　PubChem ＋ 反応エンジン</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. 今後の計画（各フェーズ具体） -->
+  <section class="slide" id="s-road">
+    <div class="paper"></div>
+    <div class="pad">
+      <div class="hdr"><div class="t">計画ノート　〈これからの道のり〉</div><div class="d">2026.06</div></div>
+      <div class="theme" style="margin-top:12px">計画は、<span class="wave">具体的</span>に。</div>
+      <div class="proglabel frag" style="margin-top:14px">進捗：縦切り完成 ✓ → いま「中間発表」（4段階中 2段階目）</div>
+      <div class="prog frag"><div class="fill" style="width:38%"></div></div>
+      <div class="road" style="margin-top:40px">
+        <div class="ln"></div>
+        <div class="ms done" style="left:0"><div class="dot"></div><span class="ck">✓</span><div class="dt">〜 2026.06</div><div class="lab">縦切りMVP（済）</div><div class="ds">歩く・掴む・注ぐ・反応9種（色/発熱/沈殿/気泡）が動作</div></div>
+        <div class="ms" style="left:25%"><div class="dot" style="border-color:var(--red);background:var(--red)"></div><span class="now">▼今ここ</span><div class="dt">2026.06</div><div class="lab red">中間発表</div><div class="ds">ヒーロー反応を録画品質へ。体験を発表で共有</div></div>
+        <div class="ms" style="left:50%"><div class="dot"></div><div class="dt">2026 後半</div><div class="lab">コンテスト版</div><div class="ds">反応を20種以上に拡充・器具追加・UIとデモを整備</div></div>
+        <div class="ms" style="left:75%"><div class="dot"></div><div class="dt">2027 〜</div><div class="lab">教材化</div><div class="ds">中和・沈殿などの単元に対応、配布できる形に</div></div>
+      </div>
+      <div class="sticky" style="right:108px;top:140px;width:212px;transform:rotate(-3deg)">反応<b>9種</b>もう動いてる！</div>
+      <div class="sig">追加候補は出典付きでデータ化済み — <span class="nm">段階的に増やせる</span></div>
+    </div>
+  </section>
+
+  <!-- 11. 価値・インパクト -->
+  <section class="slide" id="s-value">
+    <div class="paper"></div>
+    <div class="pad">
+      <div class="hdr"><div class="t">価値　〈どんないいことが〉</div><div class="d">2026.06</div></div>
+      <div class="theme" style="margin-top:16px;font-size:58px">失敗のコストを、<span class="hl">ゼロ</span>に。</div>
+      <div class="value">
+        <div class="v frag"><span class="p">＋</span><span>何度でも試せる（無料・無制限）</span></div>
+        <div class="v frag"><span class="p">＋</span><span>危険な反応も、安全に体験できる</span></div>
+        <div class="v frag"><span class="p">＋</span><span>実験の事前検証で、事故を未然に防ぐ</span></div>
+      </div>
+      <div class="self-note frag" style="margin-top:26px">失敗が無料になれば、学びはもっと自由になる。<br><span class="b">将来は教材として配り、設備がない学校でも実験を。</span></div>
+    </div>
+  </section>
+
+  <!-- 12. クロージング（一言） -->
+  <section class="slide" id="s-close">
+    <div class="paper"></div>
+    <div class="pad" style="display:flex;flex-direction:column;justify-content:center">
+      <div class="big">何度でも失敗できるから、<br>何度でも<span class="red wave">発見</span>できる。</div>
+      <div class="sub" style="margin-top:34px;font-size:34px;color:var(--ink)">ChemLab&nbsp;Nexus — <span class="pen">ご清聴ありがとうございました。</span></div>
+    </div>
+  </section>
+
+  <!-- 13. 付録（比較・質疑用） -->
+  <section class="slide" id="s-qa">
+    <div class="paper"></div>
+    <div class="pad">
+      <div class="hdr"><div class="t">付録　〈既存の学び方との違い〉</div><div class="d">APPENDIX</div></div>
+      <div class="theme" style="margin-top:14px">何が <span class="wave">違う</span> のか？</div>
+      <table class="nb">
+        <thead><tr><th></th><th>動画教材</th><th>実験アプリ</th><th class="me">ChemLab&nbsp;Nexus</th></tr></thead>
+        <tbody>
+          <tr><td>自分の手で操作する</td><td class="mk x">×</td><td class="mk">△</td><td class="me mk o">◎</td></tr>
+          <tr><td>本物のデータで反応する</td><td class="mk">—</td><td class="mk">△</td><td class="me mk o">◎</td></tr>
+          <tr><td>何度でも失敗できる</td><td class="mk x">×</td><td class="mk o">○</td><td class="me mk o">◎</td></tr>
+          <tr><td>3D一人称の没入感</td><td class="mk">△</td><td class="mk x">×</td><td class="me mk o">◎</td></tr>
+        </tbody>
+      </table>
+      <div class="sig">技術: Unity 6.3＋URP / Blender / PubChem ・ 安全: 完全に仮想（事故ゼロ）</div>
+    </div>
+  </section>
+
+</div>
+
+<!-- クローム -->
+<div id="chrome"><div id="progress"></div><div id="pageno"></div></div>
+
+<!-- スピーカーノート -->
+<div id="notes"><div class="nhead"></div><div class="nbody"></div></div>
+
+<!-- ヘルプ -->
+<div id="help"><div class="card">
+  <h3>操作方法</h3>
+  <dl>
+    <dt>→ / Space</dt><dd>次へ（段階表示も進む）</dd>
+    <dt>←</dt><dd>戻る</dd>
+    <dt>N / S</dt><dd>台本（スピーカーノート）</dd>
+    <dt>F</dt><dd>全画面</dd>
+    <dt>Home / End</dt><dd>最初 / 最後へ</dd>
+    <dt>?</dt><dd>このヘルプ</dd>
+  </dl>
+</div></div>
+
+<script src="deck.js"></script>
+<script>
+/* デモ実演映像：Unityで撮影した連番JPGを再生（オフライン・コーデック非依存）。 */
+(function(){
+  var N=46, FPS=13, PAD=3, DIR='images/demo/';
+  var img=document.getElementById('demoImg'), ov=document.getElementById('demoPlay'),
+      bar=document.getElementById('demoBar');
+  if(!img||!ov)return;
+  var cache=[];
+  function nm(i){ return DIR+'f'+String(i).padStart(PAD,'0')+'.jpg'; }
+  for(var i=0;i<N;i++){ (function(k){ var im=new Image(); im.src=nm(k); cache[k]=im; })(i); }
+  var idx=0, timer=null, playing=false;
+  function show(k){ img.src=(cache[k]&&cache[k].complete)?cache[k].src:nm(k); bar.style.width=((k/(N-1))*100)+'%'; }
+  function play(){ if(playing)return; playing=true; ov.style.display='none'; timer=setInterval(function(){ idx=(idx+1)%N; show(idx); }, 1000/FPS); }
+  function pause(){ playing=false; if(timer)clearInterval(timer); ov.style.display='flex'; ov.querySelector('.lbl').textContent='続きを再生'; }
+  ov.addEventListener('click',function(e){e.stopPropagation();play();});
+  img.addEventListener('click',function(e){e.stopPropagation();playing?pause():play();});
+  document.addEventListener('keydown',function(){ if(playing && !document.getElementById('s-demo').classList.contains('current')) pause(); });
+})();
+/* 操作アニメ：連番JPGをループ再生（歩く・見回す・反応） */
+(function(){
+  var N=30, FPS=11, DIR='images/controls/', img=document.getElementById('controlsImg');
+  if(!img)return;
+  var cache=[]; for(var i=0;i<N;i++){ (function(k){ var im=new Image(); im.src=DIR+'g'+String(k).padStart(3,'0')+'.jpg'; cache[k]=im; })(i); }
+  var idx=0;
+  setInterval(function(){ if(!document.getElementById('s-feel').classList.contains('current'))return; idx=(idx+1)%N; img.src=(cache[idx]&&cache[idx].complete)?cache[idx].src:DIR+'g'+String(idx).padStart(3,'0')+'.jpg'; }, 1000/FPS);
+})();
+/* スライド7：反応の変化アニメ（デモ連番をデータスライドでもループ再生） */
+(function(){
+  var N=46, FPS=12, DIR='images/demo/', img=document.getElementById('dataImg');
+  if(!img)return;
+  var cache=[]; for(var i=0;i<N;i++){ (function(k){ var im=new Image(); im.src=DIR+'f'+String(k).padStart(3,'0')+'.jpg'; cache[k]=im; })(i); }
+  var idx=0;
+  setInterval(function(){ if(!document.getElementById('s-data').classList.contains('current'))return; idx=(idx+1)%N; img.src=(cache[idx]&&cache[idx].complete)?cache[idx].src:DIR+'f'+String(idx).padStart(3,'0')+'.jpg'; }, 1000/FPS);
+})();
+</script>
+</body>
+</html>
